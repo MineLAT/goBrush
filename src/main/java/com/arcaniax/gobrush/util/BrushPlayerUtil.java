@@ -20,6 +20,7 @@ package com.arcaniax.gobrush.util;
 
 import com.arcaniax.gobrush.Session;
 import com.arcaniax.gobrush.object.BrushPlayer;
+import com.cryptomorin.xseries.XMaterial;
 import com.sk89q.worldedit.EditSession;
 import com.sk89q.worldedit.math.Vector3;
 import org.bukkit.Location;
@@ -42,7 +43,7 @@ public class BrushPlayerUtil {
 
         Block locBlock = loc.getBlock();
         Material locMaterial = locBlock.getType();
-        Material air = XMaterial.AIR.parseMaterial();
+        Material air = XMaterial.AIR.get();
         Vector v = player.getEyeLocation().getDirection().multiply(0.5);
 
         while (locMaterial == air
@@ -77,7 +78,7 @@ public class BrushPlayerUtil {
 
     public static Location getClosest(Player player) {
         Location loc = player.getEyeLocation();
-        while (loc.getBlock().getType() == XMaterial.AIR.parseMaterial()) {
+        while (loc.getBlock().getType() == XMaterial.AIR.get()) {
             Vector v = player.getEyeLocation().getDirection();
             loc.add(v.multiply(0.5));
             if (!BlockUtils.isLoaded(loc)) {

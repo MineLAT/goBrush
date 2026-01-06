@@ -24,7 +24,7 @@ import com.arcaniax.gobrush.util.BlockUtils;
 import com.arcaniax.gobrush.util.BrushPlayerUtil;
 import com.arcaniax.gobrush.util.GuiGenerator;
 import com.arcaniax.gobrush.util.NestedFor;
-import com.arcaniax.gobrush.util.XMaterial;
+import com.cryptomorin.xseries.XMaterial;
 import com.fastasyncworldedit.core.Fawe;
 import com.fastasyncworldedit.core.queue.implementation.QueueHandler;
 import com.sk89q.worldedit.EditSession;
@@ -71,7 +71,7 @@ public class PlayerInteractListener implements Listener {
         if (!player.hasPermission(PERMISSION_USE)) {
             return;
         }
-        if (event.getPlayer().getInventory().getItemInMainHand().getType() == XMaterial.FLINT.parseMaterial()
+        if (XMaterial.FLINT.isSimilar(event.getPlayer().getInventory().getItemInMainHand())
                 && ((event.getAction().equals(Action.RIGHT_CLICK_AIR))
                 || (event.getAction().equals(Action.RIGHT_CLICK_BLOCK)))) {
             BrushPlayer brushPlayer = Session.getBrushPlayer(player.getUniqueId());
@@ -374,7 +374,7 @@ public class PlayerInteractListener implements Listener {
                     }
                 }
             });
-        } else if ((event.getPlayer().getInventory().getItemInMainHand().getType() == XMaterial.FLINT.parseMaterial())
+        } else if (XMaterial.FLINT.isSimilar(event.getPlayer().getInventory().getItemInMainHand())
                 && ((event.getAction().equals(Action.LEFT_CLICK_AIR))
                 || (event.getAction().equals(Action.LEFT_CLICK_BLOCK)))) {
             event.setCancelled(true);
