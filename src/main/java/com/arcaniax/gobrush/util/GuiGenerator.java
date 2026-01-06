@@ -37,7 +37,7 @@ import java.util.List;
  */
 public class GuiGenerator {
 
-    private static final String MAIN_MENU_INVENTORY_TITLE = "&1goBrush Menu";
+    private static final String MAIN_MENU_INVENTORY_TITLE = "&1Menú de goBrush";
     private static final ItemStack GRAY_GLASS_PANE = createItem(
             XMaterial.GRAY_STAINED_GLASS_PANE.parseMaterial(),
             (short) XMaterial.GRAY_STAINED_GLASS_PANE.data,
@@ -90,16 +90,17 @@ public class GuiGenerator {
                 11,
                 createItem(XMaterial.BROWN_MUSHROOM.parseMaterial(),
                         (short) 0,
-                        "&6Size: &e" + brushPlayer.getBrushSize(),
-                        "&63D Size: &e" + (double) brushPlayer.getBrushSize() / 4.0 + "___&3___&7Left click to increase&3___&7Right click to decrease___&7Shift click to change by 10"
+                        "&6Tamaño: &e" + brushPlayer.getBrushSize(),
+                        "&6Tamaño 3D: &e" + (double) brushPlayer.getBrushSize() / 4.0 + "___&3___&7Click izquierdo para " +
+                                "aumentar&3___&7Click derecho para reducir___&7Click con shift para cambiar a 10"
                 )
         );
         mainMenu.setItem(
                 12,
                 createItem(XMaterial.BLAZE_POWDER.parseMaterial(),
                         (short) 0,
-                        "&6Intensity: &e" + brushPlayer.getBrushIntensity(),
-                        "&3___&7Left click to increase&3___&7Right click to decrease"
+                        "&6Intesidad: &e" + brushPlayer.getBrushIntensity(),
+                        "&3___&7Click izquierdo para aumentar&3___&7Click derecho para reducir"
                 )
         );
         if (brushPlayer.getBrushSize() > brushPlayer.getMaxBrushSize()) {
@@ -119,10 +120,10 @@ public class GuiGenerator {
         if (brushPlayer.isBrushEnabled()) {
             mainMenu.setItem(
                     10,
-                    createItem(XMaterial.WRITABLE_BOOK.parseMaterial(),
+                    createItem(XMaterial.BOOK.parseMaterial(),
                             (short) 0,
-                            "&6Selected Brush: &e" + brushPlayer.getBrush().getName(),
-                            "&a&lEnabled___&7___&7Left click to change brush___&7Right click to toggle"
+                            "&6Brush seleccionado: &e" + brushPlayer.getBrush().getName(),
+                            "&a&lActivado___&7___&7Click izquierdo para cambiar el brush___&7Click derecho para desactivar"
                     )
             );
             mainMenu.setItem(1, GREEN_GLASS_PANE);
@@ -130,30 +131,30 @@ public class GuiGenerator {
         } else {
             mainMenu.setItem(
                     10,
-                    createItem(XMaterial.WRITABLE_BOOK.parseMaterial(),
+                    createItem(XMaterial.BOOK.parseMaterial(),
                             (short) 0,
-                            "&6Selected Brush: &e" + brushPlayer.getBrush().getName(),
-                            "&c&lDisabled___&7___&7Left click to change brush___&7Right click to toggle"
+                            "&6Brush seleccionado: &e" + brushPlayer.getBrush().getName(),
+                            "&c&lDesactivado___&7___&7Click izquierdo para cambiar el brush___&7Click derecho para activar"
                     )
             );
             mainMenu.setItem(1, RED_GLASS_PANE);
             mainMenu.setItem(19, RED_GLASS_PANE);
         }
         if (brushPlayer.isDirectionMode()) {
-            mainMenu.setItem(13, HeadURL.create(HeadURL.upB64, "&6Pull Mode", "&7Click to change"));
+            mainMenu.setItem(13, HeadURL.create(HeadURL.upB64, "&6Modo de elevación", "&7Click para cambiar"));
             mainMenu.setItem(4, ORANGE_GLASS_PANE);
             mainMenu.setItem(22, ORANGE_GLASS_PANE);
         } else {
-            mainMenu.setItem(13, HeadURL.create(HeadURL.downB64, "&6Push Mode", "&7Click to change"));
+            mainMenu.setItem(13, HeadURL.create(HeadURL.downB64, "&6Modo de hundimiento", "&7Click para cambiar"));
             mainMenu.setItem(4, ORANGE_GLASS_PANE);
             mainMenu.setItem(22, ORANGE_GLASS_PANE);
         }
         if (brushPlayer.is3DMode()) {
-            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&63D Mode", "&a&lEnabled___&7___&7Click to toggle"));
+            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&a&lActivado___&7___&7Click para desactivar"));
             mainMenu.setItem(5, GREEN_GLASS_PANE);
             mainMenu.setItem(23, GREEN_GLASS_PANE);
         } else {
-            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&63D Mode", "&c&lDisabled___&7___&7Click to toggle"));
+            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&c&lDesactivado___&7___&7Click para activar"));
             mainMenu.setItem(5, RED_GLASS_PANE);
             mainMenu.setItem(23, RED_GLASS_PANE);
         }
@@ -162,8 +163,8 @@ public class GuiGenerator {
                     15,
                     createItem(XMaterial.HEAVY_WEIGHTED_PRESSURE_PLATE.parseMaterial(),
                             (short) 0,
-                            "&6Flat Mode",
-                            "&a&lEnabled___&7___&7Click to toggle"
+                            "&6Modo plano",
+                            "&a&lActivado___&7___&7Click para desactivar"
                     )
             );
             mainMenu.setItem(6, GREEN_GLASS_PANE);
@@ -173,8 +174,8 @@ public class GuiGenerator {
                     15,
                     createItem(XMaterial.HEAVY_WEIGHTED_PRESSURE_PLATE.parseMaterial(),
                             (short) 0,
-                            "&6Flat Mode",
-                            "&c&lDisabled___&7___&7Click to toggle"
+                            "&6Modo plano",
+                            "&c&lDesactivado___&7___&7Click para activar"
                     )
             );
             mainMenu.setItem(6, RED_GLASS_PANE);
@@ -186,8 +187,8 @@ public class GuiGenerator {
                     16,
                     createItem(XMaterial.COMPASS.parseMaterial(),
                             (short) 0,
-                            "&6Auto Rotation",
-                            "&a&lEnabled___&7___&7Click to toggle"
+                            "&6Rotación automática",
+                            "&a&lActivado___&7___&7Click para desactivar"
                     )
             );
             mainMenu.setItem(7, GREEN_GLASS_PANE);
@@ -197,8 +198,8 @@ public class GuiGenerator {
                     16,
                     createItem(XMaterial.COMPASS.parseMaterial(),
                             (short) 0,
-                            "&6Auto Rotation",
-                            "&c&lDisabled___&7___&7Click to toggle"
+                            "&6Rotación automática",
+                            "&c&lDesactivado___&7___&7Click para activar"
                     )
             );
             mainMenu.setItem(7, RED_GLASS_PANE);

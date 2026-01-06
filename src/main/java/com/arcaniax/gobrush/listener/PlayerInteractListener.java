@@ -82,7 +82,7 @@ public class PlayerInteractListener implements Listener {
             if (!(brushPlayer.isBrushEnabled())) {
                 player.sendMessage(ChatColor.translateAlternateColorCodes(
                         '&',
-                        PREFIX + "&cYour brush is disabled, left click to enable the brush or type &f/gb toggle&c."
+                        PREFIX + "&cTienes el goBrush desactivado, usa click izquierdo o ejecuta &f/gb toggle&c."
                 ));
                 return;
             }

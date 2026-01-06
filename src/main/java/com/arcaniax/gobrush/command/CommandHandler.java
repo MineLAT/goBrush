@@ -50,7 +50,7 @@ public class CommandHandler implements CommandExecutor {
             if (!p.hasPermission("gobrush.use")) {
                 p.sendMessage(ChatColor.translateAlternateColorCodes(
                         '&',
-                        prefix + "&cYou are lacking the permission gobrush.use"
+                        prefix + "&cNo tienes el permiso gobrush.use"
                 ));
                 return true;
             }
@@ -91,10 +91,10 @@ public class CommandHandler implements CommandExecutor {
 
                     if (bp.isBrushEnabled()) {
                         bp.toggleBrushEnabled();
-                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&cDisabled brush"));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&cBrush desactivada"));
                     } else {
                         bp.toggleBrushEnabled();
-                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&aEnabled brush"));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&aBrush activada"));
                     }
                     return true;
                 } else if ((args[0].equalsIgnoreCase("reload") || args[0].equalsIgnoreCase("r")) && p.hasPermission(
@@ -105,28 +105,28 @@ public class CommandHandler implements CommandExecutor {
                     GoBrushPlugin.getPlugin().getLogger().log(Level.INFO, "Registered {0} brushes.", amountOfValidBrushes);
                     Session.initializeBrushMenu();
                     Session.initializeBrushPlayers();
-                    p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&aReload Successful"));
+                    p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&aPlugin recargado correctamente"));
                     return true;
                 } else if (args[0].equalsIgnoreCase("info") || args[0].equalsIgnoreCase("i")) {
 
                     p.spigot().sendMessage(new ComponentBuilder("goBrush> ").color(ChatColor.AQUA)
-                            .append("Created by: ").color(ChatColor.GOLD)
+                            .append("Creado por: ").color(ChatColor.GOLD)
                             .append("Arcaniax").color(ChatColor.YELLOW)
                             .event(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://twitter.com/Arcaniax")).create());
 
                     p.spigot().sendMessage(new ComponentBuilder("goBrush> ").color(ChatColor.AQUA)
-                            .append("Sponsored by: ").color(ChatColor.GOLD)
+                            .append("Patrocinado por: ").color(ChatColor.GOLD)
                             .append("@goCreativeMC").color(ChatColor.YELLOW)
                             .event(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://twitter.com/goCreativeMC")).create());
 
                     p.sendMessage(ChatColor.translateAlternateColorCodes(
                             '&',
-                            prefix + "&6Plugin download: &ehttps://www.spigotmc.org/resources/23118/"
+                            prefix + "&6Descarga del plugin: &ehttps://www.spigotmc.org/resources/23118/"
                     ));
 
                     p.spigot().sendMessage(new ComponentBuilder("goBrush> ").color(ChatColor.AQUA)
-                            .append("More brushes: ").color(ChatColor.GOLD)
-                            .append("Click here").color(ChatColor.YELLOW)
+                            .append("Más brushes: ").color(ChatColor.GOLD)
+                            .append("Clic aquí").color(ChatColor.YELLOW)
                             .event(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://gumroad.com/aerios#JAtxa")).create());
 
                     return true;
@@ -156,17 +156,17 @@ public class CommandHandler implements CommandExecutor {
                         if (sizeAmount > bp.getMaxBrushSize() && !p.hasPermission("gobrush.bypass.maxsize")) {
                             p.sendMessage(ChatColor.translateAlternateColorCodes(
                                     '&',
-                                    prefix + "&6The maximum size is &e" + bp.getMaxBrushSize()
+                                    prefix + "&6El tamaño máximo es &e" + bp.getMaxBrushSize()
                             ));
                             sizeAmount = bp.getMaxBrushSize();
                         } else if (sizeAmount < 5) {
-                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6The minimum size is &e5"));
+                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6El tamaño mínimo es &e5"));
                             sizeAmount = 5;
                         } else if (sizeAmount % 2 == 0) {
                             sizeAmount++;
                         }
                         bp.setBrushSize(sizeAmount);
-                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Size set to: &e" + sizeAmount));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Tamaño establecido en: &e" + sizeAmount));
                         bp.getBrush().resize(sizeAmount);
 
                         return true;
@@ -180,17 +180,17 @@ public class CommandHandler implements CommandExecutor {
                         if (intensityAmount > bp.getMaxBrushIntensity() && !p.hasPermission("gobrush.bypass.maxintensity")) {
                             p.sendMessage(ChatColor.translateAlternateColorCodes(
                                     '&',
-                                    prefix + "&6The maximum intensity is &e" + bp.getBrushIntensity()
+                                    prefix + "&6La intensidad máxima es &e" + bp.getBrushIntensity()
                             ));
                             intensityAmount = bp.getMaxBrushIntensity();
                         } else if (intensityAmount < 1) {
-                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6The minimum intensity is &e1"));
+                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6La intensidad mínima es &e1"));
                             intensityAmount = 1;
                         }
                         bp.setBrushIntensity(intensityAmount);
                         p.sendMessage(ChatColor.translateAlternateColorCodes(
                                 '&',
-                                prefix + "&6Intensity set to: &e" + intensityAmount
+                                prefix + "&6Intensidad establecida en: &e" + intensityAmount
                         ));
                         return true;
                     } catch (Exception e) {
@@ -204,12 +204,12 @@ public class CommandHandler implements CommandExecutor {
                         Brush brush = Session.getBrush(name);
                         bp.setBrush(brush);
                         bp.getBrush().resize(size);
-                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Brush set to: &e" + name));
+                        p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Brush establecida en: &e" + name));
                         return true;
                     } else {
                         p.sendMessage(ChatColor.translateAlternateColorCodes(
                                 '&',
-                                prefix + "&cCould not load brush \"" + name + "\""
+                                prefix + "&cNo fue posible cargar la brush \"" + name + "\""
                         ));
                         return true;
                     }
@@ -225,19 +225,19 @@ public class CommandHandler implements CommandExecutor {
                             } catch (IncompleteRegionException e) {
                                 p.sendMessage(ChatColor.translateAlternateColorCodes(
                                         '&',
-                                        prefix + "&cPlease make a WorldEdit selection &6(//wand)"
+                                        prefix + "&cDebes realizar una selección con WorldEdit &6(//wand)"
                                 ));
                                 return;
                             }
                             if (!hm.hasWorldEditSelection()) {
                                 p.sendMessage(ChatColor.translateAlternateColorCodes(
                                         '&',
-                                        prefix + "&cPlease make a WorldEdit selection &8(//wand)"
+                                        prefix + "&cDebes realizar una selección con WorldEdit &8(//wand)"
                                 ));
                                 return;
                             }
                             hm.exportImage(500, name);
-                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Exported &e" + name + ".png"));
+                            p.sendMessage(ChatColor.translateAlternateColorCodes('&', prefix + "&6Se exportó &e" + name + ".png"));
                             Session.initializeValidBrushes();
                             Session.initializeBrushMenu();
 

@@ -52,7 +52,7 @@ public class Brush implements Comparable {
     public Brush() {
         amountOfValidBrushes = Session.initializeValidBrushes();
         if (amountOfValidBrushes == 0) {
-            this.name = "No brushes installed";
+            this.name = "No hay brushes instalados";
         } else {
             this.name = DEFAULT_NAME;
         }

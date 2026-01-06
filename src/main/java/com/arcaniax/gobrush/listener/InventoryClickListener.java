@@ -48,8 +48,8 @@ public class InventoryClickListener implements Listener {
 
     private static final String PERMISSION_BYPASS_MAXSIZE = "gobrush.bypass.maxsize";
     private static final String PERMISSION_BYPASS_MAXINTENSITY = "gobrush.bypass.maxintensity";
-    private static final String MAIN_MENU_INVENTORY_TITLE = "goBrush Menu";
-    private static final String BRUSH_MENU_INVENTORY_TITLE = "goBrush Brushes";
+    private static final String MAIN_MENU_INVENTORY_TITLE = "Menú de goBrush";
+    private static final String BRUSH_MENU_INVENTORY_TITLE = "Brushes de goBrush";
     private static int amountOfValidBrushes;
 
     @EventHandler(priority = EventPriority.NORMAL)
