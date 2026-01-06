@@ -68,6 +68,10 @@ public class GuiGenerator {
             "&6",
             ""
     );
+    private static final ItemStack HEAD_PULL = HeadURL.create(HeadURL.upB64, "&6Modo de elevación", "&7Click para cambiar");
+    private static final ItemStack HEAD_PUSH = HeadURL.create(HeadURL.downB64, "&6Modo de hundimiento", "&7Click para cambiar");
+    private static final ItemStack HEAD_3D_ENABLED = HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&a&lActivado___&7___&7Click para desactivar");
+    private static final ItemStack HEAD_3D_DISABLED = HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&c&lDesactivado___&7___&7Click para activar");
 
     /**
      * This method generates the goBrush main menu based on the BrushPlayer's
@@ -141,20 +145,20 @@ public class GuiGenerator {
             mainMenu.setItem(19, RED_GLASS_PANE);
         }
         if (brushPlayer.isDirectionMode()) {
-            mainMenu.setItem(13, HeadURL.create(HeadURL.upB64, "&6Modo de elevación", "&7Click para cambiar"));
+            mainMenu.setItem(13, HEAD_PULL);
             mainMenu.setItem(4, ORANGE_GLASS_PANE);
             mainMenu.setItem(22, ORANGE_GLASS_PANE);
         } else {
-            mainMenu.setItem(13, HeadURL.create(HeadURL.downB64, "&6Modo de hundimiento", "&7Click para cambiar"));
+            mainMenu.setItem(13, HEAD_PUSH);
             mainMenu.setItem(4, ORANGE_GLASS_PANE);
             mainMenu.setItem(22, ORANGE_GLASS_PANE);
         }
         if (brushPlayer.is3DMode()) {
-            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&a&lActivado___&7___&7Click para desactivar"));
+            mainMenu.setItem(14, HEAD_3D_ENABLED);
             mainMenu.setItem(5, GREEN_GLASS_PANE);
             mainMenu.setItem(23, GREEN_GLASS_PANE);
         } else {
-            mainMenu.setItem(14, HeadURL.create(HeadURL._3DB64, "&6Modo 3D", "&c&lDesactivado___&7___&7Click para activar"));
+            mainMenu.setItem(14, HEAD_3D_DISABLED);
             mainMenu.setItem(5, RED_GLASS_PANE);
             mainMenu.setItem(23, RED_GLASS_PANE);
         }

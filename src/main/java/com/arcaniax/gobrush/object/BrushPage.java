@@ -21,6 +21,8 @@ package com.arcaniax.gobrush.object;
 import com.arcaniax.gobrush.GoBrushPlugin;
 import com.arcaniax.gobrush.Session;
 import com.arcaniax.gobrush.util.XMaterial;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -35,6 +37,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
 
 /**
@@ -95,11 +98,7 @@ public class BrushPage {
         IntStream.range(0, brushes.size()).parallel().forEach(i -> {
             INVENTORY.setItem(
                     i,
-                    createItem(XMaterial.MAP.parseMaterial(),
-                            (short) 0,
-                            "&e" + brushes.get(i).getName(),
-                            getImageLore(getBrush(brushes.get(i).getName()))
-                    )
+                    createItem(brushes.get(i))
             );
         });
     }
@@ -124,6 +123,21 @@ public class BrushPage {
         is.setItemMeta(meta);
         is.setDurability(data);
         return is;
+    }
+
+    private final Cache<String, ItemStack> CACHED_ITEMS = CacheBuilder.newBuilder().expireAfterWrite(30L, TimeUnit.MINUTES).build();
+
+    private ItemStack createItem(Brush brush) {
+        ItemStack item = CACHED_ITEMS.getIfPresent(brush.getName());
+        if (item == null) {
+            item = createItem(XMaterial.MAP.parseMaterial(),
+                    (short) 0,
+                    "&e" + brush.getName(),
+                    getImageLore(getBrush(brush.getName()))
+            );
+            CACHED_ITEMS.put(brush.getName(), item);
+        }
+        return item;
     }
 
     private static ItemStack createItem(Material material, short data, String name, List<String> lore) {
