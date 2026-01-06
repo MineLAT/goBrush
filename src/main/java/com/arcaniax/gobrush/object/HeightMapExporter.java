@@ -52,10 +52,10 @@ public class HeightMapExporter {
         Region selection = WorldEdit.getInstance().getSessionManager().get(bp).getSelection(new BukkitWorld(p.getWorld()));
         if (selection != null) {
             worldEditSelection = true;
-            minX = selection.getMinimumPoint().getBlockX();
-            minZ = selection.getMinimumPoint().getBlockZ();
-            maxX = selection.getMaximumPoint().getBlockX();
-            maxZ = selection.getMaximumPoint().getBlockZ();
+            minX = selection.getMinimumPoint().x();
+            minZ = selection.getMinimumPoint().z();
+            maxX = selection.getMaximumPoint().x();
+            maxZ = selection.getMaximumPoint().z();
             w = (World) p.getWorld();
             this.p = p;
         } else {

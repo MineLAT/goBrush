@@ -184,9 +184,9 @@ public class PlayerInteractListener implements Listener {
                                 }
                                 for (Vector3 block : blocksToSet.keySet()) {
                                     editsession.setBlock(
-                                            block.toBlockPoint().getBlockX(),
-                                            block.toBlockPoint().getBlockY(),
-                                            block.toBlockPoint().getBlockZ(),
+                                            block.toBlockPoint().x(),
+                                            block.toBlockPoint().y(),
+                                            block.toBlockPoint().z(),
                                             blocksToSet.get(block)
                                     );
                                 }
@@ -349,16 +349,16 @@ public class PlayerInteractListener implements Listener {
                                 for (Vector3 block : blocksToSet.keySet()) {
                                     if (brushPlayer.isDirectionMode()) {
                                         editsession.setBlock(
-                                                block.toBlockPoint().getBlockX(),
-                                                block.toBlockPoint().getBlockY(),
-                                                block.toBlockPoint().getBlockZ(),
+                                                block.toBlockPoint().x(),
+                                                block.toBlockPoint().y(),
+                                                block.toBlockPoint().z(),
                                                 blocksToSet.get(block)
                                         );
                                     } else {
                                         editsession.setBlock(
-                                                block.toBlockPoint().getBlockX(),
-                                                block.toBlockPoint().getBlockY(),
-                                                block.toBlockPoint().getBlockZ(),
+                                                block.toBlockPoint().x(),
+                                                block.toBlockPoint().y(),
+                                                block.toBlockPoint().z(),
                                                 BlockTypes.AIR.getDefaultState()
                                         );
                                     }
