@@ -1,5 +1,4 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
-import com.diffplug.gradle.spotless.SpotlessPlugin
 import org.ajoberstar.grgit.Grgit
 
 plugins {
@@ -38,16 +37,19 @@ repositories {
     maven { url = uri("https://libraries.minecraft.net/") }
     maven { url = uri("https://s01.oss.sonatype.org/content/repositories/snapshots/") }
     maven { url = uri("https://repo.papermc.io/repository/maven-public/") }
+    maven { url = uri("https://maven.enginehub.org/repo/") }
 }
 
 dependencies {
-    implementation(platform("com.intellectualsites.bom:bom-newest:1.44"))
     compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
     compileOnly("net.md-5:bungeecord-api:1.21-R0.4")
     compileOnly("com.mojang:authlib:1.5.25")
+
+    implementation(platform("com.intellectualsites.bom:bom-newest:1.44"))
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit")
+
+    implementation("com.github.cryptomorin:XSeries:13.3.3")
     implementation("net.lingala.zip4j:zip4j:2.11.5")
-    implementation("dev.notmyfault.serverlib:ServerLib:2.3.7")
     implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("org.bstats:bstats-base:3.1.0")
 }
@@ -83,18 +85,9 @@ tasks.named<Copy>("processResources") {
 
 tasks.named<ShadowJar>("shadowJar") {
     archiveClassifier.set(null as String?)
-    dependencies {
-        relocate("net.lingala.zip4j", "com.arcaniax.zip4j") {
-            include(dependency("net.lingala.zip4j:zip4j"))
-        }
-        relocate("org.incendo.serverlib", "com.arcaniax.gobrush.serverlib") {
-            include(dependency("dev.notmyfault.serverlib:ServerLib:2.3.7"))
-        }
-        relocate("org.bstats", "com.arcaniax.gobrush.metrics") {
-            include(dependency("org.bstats:bstats-base"))
-            include(dependency("org.bstats:bstats-bukkit"))
-        }
-    }
+    relocate("net.lingala.zip4j", "com.arcaniax.zip4j")
+    relocate("org.bstats", "com.arcaniax.gobrush.metrics")
+    relocate("com.cryptomorin.xseries", "net.arcaniax.gobrush.xseries")
     minimize()
 }
 

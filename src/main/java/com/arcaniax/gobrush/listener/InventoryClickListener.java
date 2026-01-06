@@ -25,7 +25,7 @@ import com.arcaniax.gobrush.object.Brush;
 import com.arcaniax.gobrush.object.BrushMenu;
 import com.arcaniax.gobrush.object.BrushPlayer;
 import com.arcaniax.gobrush.util.GuiGenerator;
-import com.arcaniax.gobrush.util.XMaterial;
+import com.cryptomorin.xseries.XMaterial;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
@@ -175,7 +175,7 @@ public class InventoryClickListener implements Listener {
         }
         switch (rawSlot) {
             case (45): {
-                if (event.getCurrentItem().getType().equals(XMaterial.ARROW.parseMaterial())) {
+                if (XMaterial.ARROW.isSimilar(event.getCurrentItem())) {
                     if (pageNumber == 0) {
                         player.updateInventory();
                         player.openInventory(brushMenu.getPage(brushMenu.getAmountOfPages() - 1).getInventory());
@@ -192,7 +192,7 @@ public class InventoryClickListener implements Listener {
                 break;
             }
             case (53): {
-                if (event.getCurrentItem().getType().equals(XMaterial.ARROW.parseMaterial())) {
+                if (XMaterial.ARROW.isSimilar(event.getCurrentItem())) {
                     if (pageNumber == brushMenu.getAmountOfPages() - 1) {
                         player.updateInventory();
                         player.openInventory(brushMenu.getPage(0).getInventory());
@@ -205,7 +205,7 @@ public class InventoryClickListener implements Listener {
             }
             default: {
                 if (event.getCurrentItem() != null) {
-                    if (event.getCurrentItem().getType().equals(XMaterial.MAP.parseMaterial())) {
+                    if (XMaterial.MAP.isSimilar(event.getCurrentItem())) {
                         String name = ChatColor.stripColor(event.getCurrentItem().getItemMeta().getDisplayName());
                         int size = brushPlayer.getBrushSize();
                         Brush brush = Session.getBrush(name);

@@ -18,24 +18,15 @@
  */
 package com.arcaniax.gobrush.util;
 
-import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.properties.Property;
+import com.cryptomorin.xseries.XMaterial;
+import com.cryptomorin.xseries.profiles.builder.XSkull;
+import com.cryptomorin.xseries.profiles.objects.Profileable;
 import org.bukkit.ChatColor;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
-import org.bukkit.profile.PlayerProfile;
-import org.bukkit.profile.PlayerTextures;
-import org.bukkit.Material;
-import org.bukkit.Bukkit;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
-import java.util.UUID;
 
 public class HeadURL {
 
@@ -44,24 +35,11 @@ public class HeadURL {
     public static String _3DB64 = "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNmYTRmYzk4YzliMWIyNGE4YjAyZjY5NDM1MTNmYmIyMmRiMWQzNzRhODdmZGU5MWI3NTkzOWU1YThhMiJ9fX0=";
 
     public static ItemStack create(String data, String name, String lore) {
-        ItemStack item = new ItemStack(Material.PLAYER_HEAD, 1);
+        ItemStack item = XMaterial.PLAYER_HEAD.parseItem();
         SkullMeta headMeta = (SkullMeta) item.getItemMeta();
-        try {
-                PlayerProfile playerProfile = Bukkit.getServer().createPlayerProfile(UUID.randomUUID(), "goBrush");
-                PlayerTextures texture = playerProfile.getTextures();
-                String url = null;
-                byte[] decoded = Base64.getDecoder().decode(data);
-                try {
-                    url = new String(decoded, StandardCharsets.UTF_8);
-                } catch (Exception ignored) {}
-                url = url.replace("{\"textures\":{\"SKIN\":{\"url\":\"", "").replace("\"}}}", "");
-                texture.setSkin(new URL(url));
-                headMeta.setOwnerProfile(playerProfile);
-            } catch (Exception ignored) {
-            }
-        if (!lore.isEmpty()) {
+        if (!lore.equals("")) {
             String[] loreListArray = lore.split("___");
-            List<String> loreList = new ArrayList<String>();
+            List<String> loreList = new ArrayList<>();
             String[] arrayOfString1;
             int j = (arrayOfString1 = loreListArray).length;
             for (int i = 0; i < j; i++) {
@@ -70,9 +48,10 @@ public class HeadURL {
             }
             headMeta.setLore(loreList);
         }
-        if (!name.isEmpty()) {
+        if (!name.equals("")) {
             headMeta.setDisplayName(ChatColor.translateAlternateColorCodes('&', name));
         }
+        headMeta = (SkullMeta) XSkull.of(headMeta).profile(Profileable.detect(data)).apply();
         item.setItemMeta(headMeta);
         return item;
     }

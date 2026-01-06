@@ -20,7 +20,7 @@ package com.arcaniax.gobrush.object;
 
 import com.arcaniax.gobrush.GoBrushPlugin;
 import com.arcaniax.gobrush.Session;
-import com.arcaniax.gobrush.util.XMaterial;
+import com.cryptomorin.xseries.XMaterial;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
 import org.bukkit.Bukkit;
@@ -51,16 +51,15 @@ public class BrushPage {
     /* Attributes */
     private static final String BRUSH_MENU_INVENTORY_TITLE = "&1Brushes de goBrush";
     private static final ItemStack GRAY_GLASS_PANE = createItem(
-            XMaterial.GRAY_STAINED_GLASS_PANE.parseMaterial(),
-            (short) XMaterial.GRAY_STAINED_GLASS_PANE.data,
+            XMaterial.GRAY_STAINED_GLASS_PANE,
             "&6",
             ""
     );
-    private static final ItemStack EXIT = createItem(XMaterial.BARRIER.parseMaterial(), (short) 0, "&cVolver al menú principal",
+    private static final ItemStack EXIT = createItem(XMaterial.BARRIER, "&cVolver al menú principal",
             "");
-    private static final ItemStack PREVIOUS_PAGE = createItem(XMaterial.ARROW.parseMaterial(), (short) 0, "&6Página anterior",
+    private static final ItemStack PREVIOUS_PAGE = createItem(XMaterial.ARROW, "&6Página anterior",
             "");
-    private static final ItemStack NEXT_PAGE = createItem(XMaterial.ARROW.parseMaterial(), (short) 0, "&6Siguiente página", "");
+    private static final ItemStack NEXT_PAGE = createItem(XMaterial.ARROW, "&6Siguiente página", "");
     private final Inventory INVENTORY;
     private final int PAGE_NUMBER;
 
@@ -103,8 +102,8 @@ public class BrushPage {
         });
     }
 
-    private static ItemStack createItem(Material material, short data, String name, String lore) {
-        ItemStack is = new ItemStack(material);
+    private static ItemStack createItem(XMaterial material, String name, String lore) {
+        ItemStack is = material.parseItem();
         ItemMeta meta = is.getItemMeta();
         if (!lore.equals("")) {
             String[] loreListArray = lore.split("___");
@@ -121,7 +120,6 @@ public class BrushPage {
             meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', name));
         }
         is.setItemMeta(meta);
-        is.setDurability(data);
         return is;
     }
 
