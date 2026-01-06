@@ -50,7 +50,6 @@ dependencies {
     implementation("dev.notmyfault.serverlib:ServerLib:2.3.7")
     implementation("org.bstats:bstats-bukkit:3.1.0")
     implementation("org.bstats:bstats-base:3.1.0")
-    implementation("io.papermc:paperlib:")
 }
 
 var buildNumber by extra("")
@@ -94,9 +93,6 @@ tasks.named<ShadowJar>("shadowJar") {
         relocate("org.bstats", "com.arcaniax.gobrush.metrics") {
             include(dependency("org.bstats:bstats-base"))
             include(dependency("org.bstats:bstats-bukkit"))
-        }
-        relocate("io.papermc.lib", "com.arcaniax.gobrush.paperlib") {
-            include(dependency("io.papermc:paperlib:1.0.8"))
         }
     }
     minimize()
